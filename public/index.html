@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP verification</title>
+</head>
+<body>
+    <h2>Email OTP verification</h2>
+    <input type="email" id="email" placeholder="Enter your Email">
+    <button onclick="sendOTP()">Send OTP</button>
+    <input type="text" id="otp" placeholder="Enter your 6 digit OTP">
+    <button onclick="verifyOTP()">Verify OTP</button>
+    <h3 id="result"></h3>
+
+    <script>
+        async function sendOTP(){
+            const email=document.getElementById('email');
+            const response=await fetch('/send-otp',{
+                method:"POST",
+              headers:{
+                'Content-Type':'application/json'
+              },
+              body:JSON.stringify({email})
+            })
+            const data=await response.json();
+            document.getElementById('result').innerText=data.message;
+
+        }
+        async function verifyOTP(){
+                        const email=document.getElementById('email');
+                        const otp=document.getElementById('otp').value;
+                         const response=await fetch('/verify-otp',{
+                method:"POST",
+              headers:{
+                'Content-Type':'application/json'
+              },
+              body:JSON.stringify({
+                email,
+                otp
+            })
+            })
+            const data=await response.json();
+            document.getElementById('result').innerText=data.message;
+        }
+    </script>
+</body>
+</html>
