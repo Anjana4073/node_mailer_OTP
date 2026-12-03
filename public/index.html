@@ -15,7 +15,7 @@
 
     <script>
         async function sendOTP(){
-            const email=document.getElementById('email');
+            const email=document.getElementById('email').value;
             const response=await fetch('/send-otp',{
                 method:"POST",
               headers:{
@@ -28,7 +28,7 @@
 
         }
         async function verifyOTP(){
-                        const email=document.getElementById('email');
+                        const email=document.getElementById('email').value;
                         const otp=document.getElementById('otp').value;
                          const response=await fetch('/verify-otp',{
                 method:"POST",

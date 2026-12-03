@@ -108,7 +108,7 @@ app.post('/verify-otp', async (req, res) => {
 
 
 //compare otp
-if (record.otp !== OTP) {
+if (record.otp !== otp) {
     return res.status(400).json({
         message: "invalid OTP"
     })
@@ -129,5 +129,5 @@ res.status(200).json({
 });
 
 app.listen(process.env.PORT, () => {
-    console.log(`server running at port process.env.PORT`)
+    console.log(`server running at port http://localhost:${process.env.PORT}`)
 })
